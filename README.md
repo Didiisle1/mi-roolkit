@@ -38,7 +38,7 @@ capturar credenciales; se dejó fuera deliberadamente.
 ## Instalación en una máquina nueva
 
 ```bash
-git clone https://github.com/TU_USUARIO/mi-roolkit.git ~/Herramientas/mi-roolkit
+git clone https://github.com/Didiisle1/mi-roolkit.git ~/Herramientas/mi-roolkit
 cd ~/Herramientas/mi-roolkit
 chmod +x *.sh osintkit.py
 ./install.sh
@@ -143,28 +143,25 @@ cd ~/Herramientas/mi-roolkit
 No uses `apt`: es de Debian/Ubuntu. Si hay actualización del kernel, reinicia
 cuando puedas con `reboot`.
 
-## Subir a GitHub
+## Repo en GitHub
 
-El repo ya está inicializado localmente. Configura tu identidad y sube:
+Público y descargable: **https://github.com/Didiisle1/mi-roolkit**
+
+- Remoto: `git@github.com:Didiisle1/mi-roolkit.git`
+- Identidad: `Didiisle1 <diddy11cedeno@gmail.com>`
+- Rama: `main`
+
+Para subir cambios:
 
 ```bash
 cd ~/Herramientas/mi-roolkit
-git config user.name "Tu nombre"
-git config user.email "tu@correo.com"
-git add .
-git commit -m "Mi toolkit"
-git remote add origin git@github.com:TU_USUARIO/mi-roolkit.git
-git push -u origin main
+git pull
+git add -A
+git commit -m "Describe el cambio"
+git push origin main
 ```
 
-Con GitHub CLI:
-
-```bash
-gh repo create mi-roolkit --private --source=. --remote=origin --push
-```
-
-Elige `--public` si quieres que sea público. El `.gitignore` evita subir
-credenciales, entornos virtuales y resultados.
+El `.gitignore` evita subir credenciales, entornos virtuales y resultados.
 
 ## Aviso
 
