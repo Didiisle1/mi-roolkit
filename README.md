@@ -2,6 +2,8 @@
 
 Colección portable de herramientas para usar desde la terminal **por su nombre**.
 
+📖 Manual completo de uso: [MANUAL.md](MANUAL.md)
+
 ## Cómo funciona
 
 Este repo no guarda el código de las herramientas (son proyectos de terceros con
