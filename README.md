@@ -96,7 +96,7 @@ Para permitir la limpieza del sistema sin compartir contraseñas, instala una
 regla de sudo **solo para dos comandos concretos**:
 
 ```bash
-echo 'didiisle1 ALL=(root) NOPASSWD: /usr/bin/pacman -Sc --noconfirm, /usr/bin/journalctl --vacuum-time=7d' | sudo tee /etc/sudoers.d/mi-roolkit >/dev/null
+echo 'didiisle1 ALL=(root) NOPASSWD: /usr/bin/pacman -Sc --noconfirm, /usr/bin/pacman -Scc --noconfirm, /usr/bin/journalctl --vacuum-time=7d' | sudo tee /etc/sudoers.d/mi-roolkit >/dev/null
 sudo chmod 440 /etc/sudoers.d/mi-roolkit
 sudo visudo -cf /etc/sudoers.d/mi-roolkit
 ```
@@ -104,8 +104,12 @@ sudo visudo -cf /etc/sudoers.d/mi-roolkit
 Después puedes usar:
 
 ```bash
-./optimizar.sh --clean
+./optimizar.sh --clean             # caché antigua + logs
+./optimizar.sh --clean --scc       # borrar TODA la caché de paquetes (~3 GB)
 ```
+
+`--scc` es más agresivo: después tendrás que volver a descargar los paquetes
+si necesitas reinstalarlos o revertir una versión.
 
 Si prefieres no instalar la regla, ejecuta tú los dos comandos con `sudo`.
 **Nunca compartas tu contraseña de sudo en el chat.**
