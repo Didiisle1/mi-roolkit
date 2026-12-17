@@ -207,7 +207,7 @@ git pull
 Si quieres actualizar el código de una herramienta:
 
 ```bash
-git -C ~/.local/share/mi-toolkit/tools/<nombre> pull
+git -C ~/.local/share/mi-roolkit/tools/<nombre> pull
 ```
 
 ## Aviso

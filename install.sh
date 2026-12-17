@@ -6,7 +6,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 CONF="$HERE/tools.conf"
 BIN="$HOME/.local/bin"
-TOOLS_DIR="${MITOOLKIT_DIR:-$HOME/.local/share/mi-toolkit/tools}"
+TOOLS_DIR="${MIROOLKIT_DIR:-$HOME/.local/share/mi-roolkit/tools}"
 
 mkdir -p "$BIN" "$TOOLS_DIR"
 

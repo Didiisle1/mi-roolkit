@@ -125,7 +125,7 @@ git pull
 Para actualizar el código de una herramienta concreta:
 
 ```bash
-git -C ~/.local/share/mi-toolkit/tools/<nombre> pull
+git -C ~/.local/share/mi-roolkit/tools/<nombre> pull
 ```
 
 ## Actualizar el sistema (CachyOS / Arch)
