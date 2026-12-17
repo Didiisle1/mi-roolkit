@@ -80,6 +80,13 @@ Los lanzadores de las herramientas con menú interactivo entran automáticamente
 en su carpeta y usan su entorno virtual, así que funcionan desde cualquier
 directorio.
 
+## Limpieza segura
+
+`./clean.sh` muestra qué cachés se pueden limpiar (dry-run). Con
+`./clean.sh --apply` las elimina. Nunca toca las herramientas, venvs, repos,
+wordlists ni credenciales. Añade `--browser` para limpiar la caché de Firefox
+solo si está cerrado.
+
 ## Actualizar
 
 ```bash
