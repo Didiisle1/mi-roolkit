@@ -70,7 +70,7 @@ if [[ $CLEAN -eq 1 ]]; then
     echo "Ejecutando limpieza de sistema con sudo limitado..."
     if [[ $SCC -eq 1 ]]; then
         echo "  modo profundo: se borrará TODA la caché de paquetes"
-        if sudo -n pacman -Scc --noconfirm 2>&1 | tail -8; then
+        if printf 's\ns\n' | sudo -n pacman -Scc 2>&1 | tail -8; then
             echo "  pacman -Scc: OK"
         else
             echo "  pacman -Scc: sin permiso. Actualiza la regla de sudoers del README.md"
