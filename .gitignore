@@ -1,0 +1,25 @@
+# Entornos y dependencias
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Datos, reportes y resultados
+reports/
+results/
+*.json
+*.csv
+*.log
+data.json
+activation.json
+
+# Secretos (nunca subir)
+.creds.txt
+id_rsa*
+id_ed25519*
+*.pem
+*.key
+.env
+
+# Copias de herramientas (se descargan con install.sh)
+tools/
