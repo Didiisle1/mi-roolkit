@@ -125,8 +125,23 @@ git pull
 Para actualizar el código de una herramienta concreta:
 
 ```bash
-git -C ~/.local/share/mi-roolkit/tools/<nombre> pull
+git -C ~/.local/share/mi-toolkit/tools/<nombre> pull
 ```
+
+## Actualizar el sistema (CachyOS / Arch)
+
+`apt` no existe en este sistema; se usa `pacman`. El script `actualizar.sh`
+actualiza el sistema (te pedirá tu contraseña de sudo), lista los archivos
+`.pacnew` generados y verifica que los 11 comandos sigan funcionando:
+
+```bash
+cd ~/Herramientas/mi-roolkit
+./actualizar.sh              # sudo pacman -Syu + verificación
+./actualizar.sh --clean      # además limpia la caché de paquetes al terminar
+```
+
+No uses `apt`: es de Debian/Ubuntu. Si hay actualización del kernel, reinicia
+cuando puedas con `reboot`.
 
 ## Subir a GitHub
 
