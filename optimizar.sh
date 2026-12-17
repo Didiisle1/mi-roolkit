@@ -70,10 +70,13 @@ if [[ $CLEAN -eq 1 ]]; then
     echo "Ejecutando limpieza de sistema con sudo limitado..."
     if [[ $SCC -eq 1 ]]; then
         echo "  modo profundo: se borrará TODA la caché de paquetes"
-        if printf 's\ns\n' | sudo -n pacman -Scc 2>&1 | tail -8; then
-            echo "  pacman -Scc: OK"
+        printf 's\ns\n' | sudo -n pacman -Scc 2>&1 | tail -8
+        # pacman puede devolver error al no poder borrar carpetas download-* vacías;
+        # lo relevante es que los archivos de la caché hayan desaparecido.
+        if [[ $(find /var/cache/pacman/pkg -type f 2>/dev/null | wc -l) -eq 0 ]]; then
+            echo "  pacman -Scc: OK (caché vacía)"
         else
-            echo "  pacman -Scc: sin permiso. Actualiza la regla de sudoers del README.md"
+            echo "  pacman -Scc: quedan archivos. Revisa la regla de sudoers del README.md"
         fi
     elif sudo -n pacman -Sc --noconfirm 2>&1 | tail -5; then
         echo "  pacman -Sc: OK"
