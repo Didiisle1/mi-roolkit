@@ -87,6 +87,29 @@ directorio.
 wordlists ni credenciales. Añade `--browser` para limpiar la caché de Firefox
 solo si está cerrado.
 
+## Optimización y sudo limitado
+
+`./optimizar.sh` muestra discos, procesos, servicios de inicio y
+recomendaciones. **No desactiva ni borra nada**.
+
+Para permitir la limpieza del sistema sin compartir contraseñas, instala una
+regla de sudo **solo para dos comandos concretos**:
+
+```bash
+echo 'didiisle1 ALL=(root) NOPASSWD: /usr/bin/pacman -Sc --noconfirm, /usr/bin/journalctl --vacuum-time=7d' | sudo tee /etc/sudoers.d/mi-roolkit >/dev/null
+sudo chmod 440 /etc/sudoers.d/mi-roolkit
+sudo visudo -cf /etc/sudoers.d/mi-roolkit
+```
+
+Después puedes usar:
+
+```bash
+./optimizar.sh --clean
+```
+
+Si prefieres no instalar la regla, ejecuta tú los dos comandos con `sudo`.
+**Nunca compartas tu contraseña de sudo en el chat.**
+
 ## Actualizar
 
 ```bash
